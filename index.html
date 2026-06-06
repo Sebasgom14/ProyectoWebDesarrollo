@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+</head>
+<body class="bg-light">
+
+  <!-- ===== SIDEBAR ===== -->
+  <div class="sidebar d-flex flex-column" id="sidebar" style="background-color:#1a3a5c;">
+
+    <div class="d-flex align-items-center px-3 py-3 text-white">
+      <i class="fa-solid fa-table-cells-large fs-5 me-2"></i>
+      <span class="fw-bold fs-5">MiApp</span>
+      <button class="btn btn-sm btn-link text-white ms-auto p-0 d-lg-none" id="closeSidebar">
+        <i class="fa-solid fa-xmark fs-5"></i>
+      </button>
+    </div>
+
+    <hr class="border-white border-opacity-25 mx-3 my-1" />
+
+    <ul class="nav flex-column px-2 mt-1">
+      <li class="nav-item">
+        <a class="nav-link sidebar-link active text-white rounded-2 px-3 py-2 mb-1 d-flex align-items-center" href="#">
+          <i class="fa-solid fa-gauge-high me-2"></i>Dashboard
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link sidebar-link text-white opacity-75 rounded-2 px-3 py-2 mb-1 d-flex align-items-center" href="#">
+          <i class="fa-solid fa-qrcode me-2"></i>Escanear QR
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link sidebar-link text-white opacity-75 rounded-2 px-3 py-2 mb-1 d-flex align-items-center" href="#">
+          <i class="fa-solid fa-clipboard-check me-2"></i>Asistencia
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link sidebar-link text-white opacity-75 rounded-2 px-3 py-2 mb-1 d-flex align-items-center" href="estudiantes.html">
+          <i class="fa-solid fa-user-graduate me-2"></i>Estudiantes
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link sidebar-link text-white opacity-75 rounded-2 px-3 py-2 mb-1 d-flex align-items-center" href="#">
+          <i class="fa-solid fa-utensils me-2"></i>Menú del día
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link sidebar-link text-white opacity-75 rounded-2 px-3 py-2 mb-1 d-flex align-items-center" href="#">
+          <i class="fa-solid fa-chart-bar me-2"></i>Reportes
+        </a>
+      </li>
+    </ul>
+
+    <hr class="border-white border-opacity-25 mx-3 my-1" />
+
+    <p class="text-white-50 px-3 mb-1" style="font-size:.7rem; letter-spacing:1.2px;">CONFIGURACIÓN</p>
+    <ul class="nav flex-column px-2">
+      <li class="nav-item">
+        <a class="nav-link sidebar-link text-white opacity-75 rounded-2 px-3 py-2 mb-1 d-flex align-items-center" href="usuarios.html">
+          <i class="fa-solid fa-users-gear me-2"></i>Usuarios y Roles
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link sidebar-link text-white opacity-75 rounded-2 px-3 py-2 mb-1 d-flex align-items-center" href="#">
+          <i class="fa-solid fa-gear me-2"></i>Ajustes
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link sidebar-link text-white opacity-75 rounded-2 px-3 py-2 mb-1 d-flex align-items-center" href="login.html">
+          <i class="fa-solid fa-right-from-bracket me-2"></i>Cerrar sesión
+        </a>
+      </li>
+    </ul>
+
+  </div>
+
+  <!-- Overlay móvil -->
+  <div class="sidebar-overlay d-none" id="sidebarOverlay"></div>
+
+  <!-- ===== CONTENIDO PRINCIPAL ===== -->
+  <div class="main-wrapper" id="mainWrapper">
+
+    <!-- Navbar top -->
+    <nav class="navbar bg-white border-bottom shadow-sm sticky-top px-3 px-lg-4" style="height:60px;">
+
+      <button class="btn btn-light rounded-2 me-3 d-lg-none" id="toggleSidebar">
+        <i class="fa-solid fa-bars fs-5"></i>
+      </button>
+
+      <span class="fw-semibold" style="color:#1a3a5c;">Dashboard</span>
+
+      <div class="ms-auto d-flex align-items-center gap-2">
+        <button class="btn btn-light rounded-2 position-relative">
+          <i class="fa-solid fa-bell text-secondary"></i>
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size:.6rem;">2</span>
+        </button>
+
+        <div class="dropdown">
+          <button class="btn btn-light rounded-2 d-flex align-items-center gap-2 dropdown-toggle" data-bs-toggle="dropdown">
+            <img src="https://ui-avatars.com/api/?name=Admin+User&background=1a3a5c&color=fff&size=32"
+                 class="rounded-circle" width="32" height="32" alt="avatar" />
+            <span class="d-none d-md-inline fw-semibold small">Admin</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+            <li><a class="dropdown-item" href="#"><i class="fa-solid fa-user me-2 text-muted"></i>Perfil</a></li>
+            <li><a class="dropdown-item" href="#"><i class="fa-solid fa-gear me-2 text-muted"></i>Ajustes</a></li>
+            <li><hr class="dropdown-divider" /></li>
+            <li><a class="dropdown-item text-danger" href="login.html"><i class="fa-solid fa-right-from-bracket me-2"></i>Salir</a></li>
+          </ul>
+        </div>
+      </div>
+
+    </nav>
+
+    <!-- ===== MAIN ===== -->
+    <main class="p-3 p-md-4 flex-grow-1">
+
+      <!-- Encabezado -->
+      <div class="mb-4">
+        <h5 class="fw-bold mb-0" style="color:#1a3a5c;">Control de Asistencia — Comedor</h5>
+        <span class="text-muted small">Martes, 03 de junio de 2026</span>
+      </div>
+
+      <!-- Tarjetas resumen -->
+      <div class="row g-3 mb-4">
+
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="card border-0 shadow-sm rounded-3 h-100">
+            <div class="card-body d-flex align-items-center gap-3">
+              <div class="d-flex align-items-center justify-content-center rounded-3 flex-shrink-0 bg-primary bg-opacity-10"
+                   style="width:52px;height:52px;">
+                <i class="fa-solid fa-users text-primary fs-5"></i>
+              </div>
+              <div>
+                <p class="text-muted small mb-0">Total registrados</p>
+                <h5 class="fw-bold mb-0">320</h5>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="card border-0 shadow-sm rounded-3 h-100">
+            <div class="card-body d-flex align-items-center gap-3">
+              <div class="d-flex align-items-center justify-content-center rounded-3 flex-shrink-0 bg-success bg-opacity-10"
+                   style="width:52px;height:52px;">
+                <i class="fa-solid fa-circle-check text-success fs-5"></i>
+              </div>
+              <div>
+                <p class="text-muted small mb-0">Asistieron hoy</p>
+                <h5 class="fw-bold mb-0">214</h5>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="card border-0 shadow-sm rounded-3 h-100">
+            <div class="card-body d-flex align-items-center gap-3">
+              <div class="d-flex align-items-center justify-content-center rounded-3 flex-shrink-0 bg-danger bg-opacity-10"
+                   style="width:52px;height:52px;">
+                <i class="fa-solid fa-circle-xmark text-danger fs-5"></i>
+              </div>
+              <div>
+                <p class="text-muted small mb-0">Ausentes hoy</p>
+                <h5 class="fw-bold mb-0">106</h5>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="card border-0 shadow-sm rounded-3 h-100">
+            <div class="card-body d-flex align-items-center gap-3">
+              <div class="d-flex align-items-center justify-content-center rounded-3 flex-shrink-0 bg-warning bg-opacity-10"
+                   style="width:52px;height:52px;">
+                <i class="fa-solid fa-qrcode text-warning fs-5"></i>
+              </div>
+              <div>
+                <p class="text-muted small mb-0">Escaneos hoy</p>
+                <h5 class="fw-bold mb-0">214</h5>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Tabla de asistencia -->
+      <div class="card border-0 shadow-sm rounded-3">
+
+        <div class="card-header bg-white border-0 pt-3 pb-2 px-3 px-md-4 d-flex flex-wrap align-items-center gap-2">
+          <h6 class="fw-bold mb-0 me-auto" style="color:#1a3a5c;">
+            <i class="fa-solid fa-list-check me-2"></i>Registros de hoy
+          </h6>
+          <input type="text" class="form-control form-control-sm" style="max-width:220px;" placeholder="Buscar estudiante...">
+        </div>
+
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th class="text-muted small fw-semibold ps-4 d-none d-sm-table-cell">#</th>
+                  <th class="text-muted small fw-semibold">Estudiante</th>
+                  <th class="text-muted small fw-semibold d-none d-md-table-cell">Código</th>
+                  <th class="text-muted small fw-semibold d-none d-lg-table-cell">Carrera</th>
+                  <th class="text-muted small fw-semibold">Hora</th>
+                  <th class="text-muted small fw-semibold">Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="ps-4 text-muted small d-none d-sm-table-cell">1</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="https://ui-avatars.com/api/?name=Ana+Lopez&size=30&background=1a3a5c&color=fff" class="rounded-circle" width="30" />
+                      <span class="small fw-semibold">Ana López</span>
+                    </div>
+                  </td>
+                  <td class="small text-muted d-none d-md-table-cell">2021-0045</td>
+                  <td class="small text-muted d-none d-lg-table-cell">Informática</td>
+                  <td class="small text-muted">07:02 AM</td>
+                  <td><span class="badge bg-success-subtle text-success">Presente</span></td>
+                </tr>
+                <tr>
+                  <td class="ps-4 text-muted small d-none d-sm-table-cell">2</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="https://ui-avatars.com/api/?name=Carlos+Ruiz&size=30&background=2d6fa3&color=fff" class="rounded-circle" width="30" />
+                      <span class="small fw-semibold">Carlos Ruiz</span>
+                    </div>
+                  </td>
+                  <td class="small text-muted d-none d-md-table-cell">2022-0118</td>
+                  <td class="small text-muted d-none d-lg-table-cell">Administración</td>
+                  <td class="small text-muted">07:08 AM</td>
+                  <td><span class="badge bg-success-subtle text-success">Presente</span></td>
+                </tr>
+                <tr>
+                  <td class="ps-4 text-muted small d-none d-sm-table-cell">3</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="https://ui-avatars.com/api/?name=Maria+Torres&size=30&background=4a8fc0&color=fff" class="rounded-circle" width="30" />
+                      <span class="small fw-semibold">María Torres</span>
+                    </div>
+                  </td>
+                  <td class="small text-muted d-none d-md-table-cell">2020-0332</td>
+                  <td class="small text-muted d-none d-lg-table-cell">Contabilidad</td>
+                  <td class="small text-muted">07:15 AM</td>
+                  <td><span class="badge bg-success-subtle text-success">Presente</span></td>
+                </tr>
+                <tr>
+                  <td class="ps-4 text-muted small d-none d-sm-table-cell">4</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="https://ui-avatars.com/api/?name=Juan+Perez&size=30&background=6ba3c8&color=fff" class="rounded-circle" width="30" />
+                      <span class="small fw-semibold">Juan Pérez</span>
+                    </div>
+                  </td>
+                  <td class="small text-muted d-none d-md-table-cell">2023-0071</td>
+                  <td class="small text-muted d-none d-lg-table-cell">Ingeniería</td>
+                  <td class="small text-muted">—</td>
+                  <td><span class="badge bg-danger-subtle text-danger">Ausente</span></td>
+                </tr>
+                <tr>
+                  <td class="ps-4 text-muted small d-none d-sm-table-cell">5</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="https://ui-avatars.com/api/?name=Laura+Mendez&size=30&background=1a3a5c&color=fff" class="rounded-circle" width="30" />
+                      <span class="small fw-semibold">Laura Méndez</span>
+                    </div>
+                  </td>
+                  <td class="small text-muted d-none d-md-table-cell">2021-0209</td>
+                  <td class="small text-muted d-none d-lg-table-cell">Derecho</td>
+                  <td class="small text-muted">07:31 AM</td>
+                  <td><span class="badge bg-success-subtle text-success">Presente</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card-footer bg-white border-0 px-3 px-md-4 py-3 d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2">
+          <span class="text-muted small">Mostrando 5 de 214 registros</span>
+          <nav>
+            <ul class="pagination pagination-sm mb-0">
+              <li class="page-item disabled">
+                <a class="page-link" href="#"><i class="fa-solid fa-chevron-left"></i></a>
+              </li>
+              <li class="page-item active">
+                <a class="page-link" href="#" style="background-color:#1a3a5c; border-color:#1a3a5c;">1</a>
+              </li>
+              <li class="page-item"><a class="page-link" href="#">2</a></li>
+              <li class="page-item"><a class="page-link" href="#">3</a></li>
+              <li class="page-item">
+                <a class="page-link" href="#"><i class="fa-solid fa-chevron-right"></i></a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

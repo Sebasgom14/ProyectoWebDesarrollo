@@ -1,0 +1,43 @@
+/* ===== Solo lo que Bootstrap 5 no puede hacer ===== */
+
+/* Sidebar: posición fija + ancho + animación móvil */
+.sidebar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 100vh;
+  width: 260px;
+  z-index: 1040;
+  overflow-y: auto;
+  transition: transform .3s ease;
+}
+
+/* Link activo y hover en el sidebar (fondo semitransparente blanco) */
+.sidebar-link { transition: background .15s, opacity .15s; }
+.sidebar-link:hover { background: rgba(255,255,255,.12) !important; opacity: 1 !important; }
+.sidebar-link.active { background: #2d6fa3 !important; opacity: 1 !important; font-weight: 600; }
+
+/* Main wrapper desplazado por el sidebar */
+.main-wrapper {
+  margin-left: 260px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: margin-left .3s ease;
+}
+
+/* Overlay oscuro en móvil */
+.sidebar-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.45);
+  z-index: 1039;
+}
+
+/* Login: quitar glow de Bootstrap en inputs */
+.input-group .form-control:focus { box-shadow: none; border-color: #dee2e6; }
+
+/* Responsive: sidebar deslizable en móvil */
+@media (max-width: 991.98px) {
+  .sidebar       { transform: translateX(-100%); }
+  .sidebar.show  { transform: translateX(0); }
+  .main-wrapper  { margin-left: 0; }
+}
